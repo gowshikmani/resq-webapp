@@ -19,5 +19,8 @@
   "main": "index.js",
   "scripts": {
     "test": "pnpm -v"
+  },
+  "dependencies": {
+    "mongoose": "^9.13.1"
   }
 }
