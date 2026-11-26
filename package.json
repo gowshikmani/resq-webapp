@@ -1,0 +1,23 @@
+{
+  "name": "resq-webapp",
+  "version": "1.0.0",
+  "description": "Resturant Web",
+  "keywords": [
+    "resq"
+  ],
+  "homepage": "https://github.com/gowshikmani/resq-webapp#readme",
+  "bugs": {
+    "url": "https://github.com/gowshikmani/resq-webapp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gowshikmani/resq-webapp.git"
+  },
+  "license": "GPL-3.0-or-later",
+  "author": "Gowshik Manikandan",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "pnpm -v"
+  }
+}
