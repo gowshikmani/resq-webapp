@@ -6,7 +6,9 @@ _site/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
-
+.env
+.env.*
+!.env.example
 # Additional Ruby/bundler ignore for when you run: bundle install
 /vendor
 
