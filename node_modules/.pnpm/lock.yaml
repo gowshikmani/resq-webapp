@@ -11,6 +11,9 @@ importers:
       mongoose:
         specifier: ^9.13.1
         version: 9.13.1
+      typecheck:
+        specifier: ^0.1.2
+        version: 0.1.2
       types:
         specifier: ^0.1.1
         version: 0.1.1
@@ -107,6 +110,9 @@ packages:
     resolution: {integrity: sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==}
     engines: {node: '>=20'}
 
+  typecheck@0.1.2:
+    resolution: {integrity: sha512-noA7T++dtHFemmk++XgotLp47kcu8ezbvN3hUUljZvntPGDWi9Ci0c24x6onS92PxOUNZFYChH8KPXRaoCcjgQ==}
+
   types@0.1.1:
     resolution: {integrity: sha512-JuntZtJj4MKLE9x/XBs7IjsznYhzETwr34pw3XJTKvgYtAMdeMG+o8x8U85E5Lm6eCPa1DdOdGVsHMwq4ZnZAg==}
     engines: {node: '>= 0.6.0'}
@@ -192,6 +198,8 @@ snapshots:
   tr46@6.0.0:
     dependencies:
       punycode: 2.3.1
+
+  typecheck@0.1.2: {}
 
   types@0.1.1: {}
 

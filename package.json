@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "mongoose": "^9.13.1",
+    "typecheck": "^0.1.2",
     "types": "^0.1.1"
   },
   "devDependencies": {
