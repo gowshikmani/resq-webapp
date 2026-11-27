@@ -1,49 +1,48 @@
 
 import mongoose from "mongoose";
 
-let isConnecting = false;
+let connectionPromise: Promise<typeof mongoose> | null = null;
 
 export const connectDatabase = async (): Promise<void> => {
   const mongoUri = process.env.MONGODB_URI;
 
   if (!mongoUri) {
-    throw new Error("MONGODB_URI is missing from environment variables.");
+    throw new Error(
+      "MONGODB_URI is not defined. Check your environment configuration."
+    );
   }
 
   if (mongoose.connection.readyState === 1) {
-    console.log("MongoDB is already connected.");
     return;
   }
 
-  if (isConnecting) {
-    console.log("MongoDB connection is already in progress.");
-    return;
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(mongoUri, {
+        serverSelectionTimeoutMS: 10000,
+      })
+      .catch((error: unknown) => {
+        connectionPromise = null;
+        throw error;
+      });
   }
 
   try {
-    isConnecting = true;
+    await connectionPromise;
 
-    await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 10000,
-    });
-
-    console.log("MongoDB connected successfully.");
+    console.log("RESQ: MongoDB connected successfully.");
     console.log(`Database: ${mongoose.connection.name}`);
-  } catch (error) {
-    console.error("MongoDB connection failed:", error);
+  } catch (error: unknown) {
+    console.error("RESQ: MongoDB connection failed.", error);
     throw error;
-  } finally {
-    isConnecting = false;
   }
 };
 
 export const disconnectDatabase = async (): Promise<void> => {
-  if (mongoose.connection.readyState === 0) {
-    return;
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.disconnect();
+    connectionPromise = null;
+
+    console.log("RESQ: MongoDB disconnected.");
   }
-
-  await mongoose.disconnect();
-  console.log("MongoDB disconnected.");
 };
-
-export default connectDatabase;
